@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bank System - Welcome</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; background-color: #f4f7f6; }
+        .container { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        form { margin-bottom: 20px; }
+        input { margin-bottom: 10px; padding: 10px; width: 90%; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px; width: 100%; cursor: pointer; background-color: #2c3e50; color: white; border: none; border-radius: 4px; font-weight: bold; }
+        button:hover { background-color: #34495e; }
+        .error { color: #e74c3c; font-weight: bold; text-align: center; }
+        hr { margin: 30px 0; border: 0; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Welcome to Bank System</h1>
+    <div th:if="${message}" style="color: green; font-weight: bold; padding: 10px; text-align: center;" th:text="${message}"></div>
+    <div th:if="${error}" style="color: red; font-weight: bold; padding: 10px; text-align: center;" th:text="${error}"></div>
+    <h2>Register</h2>
+    <form th:action="@{/register}" method="post">
+        <input type="text" name="username" placeholder="Username" required><br>
+        <input type="password" name="password" placeholder="Password" required><br>
+        <button type="submit">Register</button>
+    </form>
+
+    <hr>
+
+    <h2>Login</h2>
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+
+    <form th:action="@{/login}" method="post">
+        <input type="text" name="username" placeholder="Username" required><br>
+        <input type="password" name="password" placeholder="Password" required><br>
+        <button type="submit">Login</button>
+    </form>
+</div>
+</body>
+</html>
